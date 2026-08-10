@@ -1,3 +1,5 @@
+package skala.domain;
+
 public class Stock {
     protected String name;
     protected double price;

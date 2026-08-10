@@ -1,3 +1,7 @@
+package skala;
+
+import skala.domain.Stock;
+
 public class Main {
     static void printInfo(Stock stock) {
         stock.printInfo();
