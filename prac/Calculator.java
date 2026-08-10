@@ -23,10 +23,16 @@ public class Calculator {
             Integer secondNumber = scanner.nextInt();
 
             // 0으로 나누기 예외 처리
-            if (operator.equals("/") && secondNumber == 0) {
-                System.out.println("0으로 나눌 수 없습니다.");
+            try {
+                if (operator.equals("/") && secondNumber == 0) {
+                    throw new ArithmeticException("0으로 나눌 수 없습니다.");
+                }
+            } catch (ArithmeticException e) {
+                System.out.println(e.getMessage());
+                e.printStackTrace();
                 continue;
             }
+            
 
             // switch문으로 계산
             double result;
