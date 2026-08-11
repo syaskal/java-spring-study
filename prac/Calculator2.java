@@ -3,6 +3,8 @@ import java.util.Iterator;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.HashMap;
 
 public class Calculator2 {
      public static void main(String[] args) {
@@ -10,7 +12,8 @@ public class Calculator2 {
 
         // *** String[] history = new String[100]; // 최대 100개의 계산 기록 저장
         // *** int historyCount = 0; // 저장된 기록 개수
-        List<String> history = new ArrayList<>(); // 최대 100개의 계산 기록 저장
+        // List<String> history = new ArrayList<>(); // 최대 100개의 계산 기록 저장
+        Map<Integer, String> historyMap = new HashMap<>(); // Hashmap으로 계산 기록 저장
 
         boolean isRun = true;
         while (isRun) {
@@ -57,7 +60,8 @@ public class Calculator2 {
             //     history[historyCount] = record;
             //     historyCount++;
             // }
-            history.add(record);
+            // history.add(record);
+            historyMap.put(record.hashCode(), record);
 
             // 계속 여부 입력
             System.out.print("계속하려면 c(continue) / 종료하려면 q(quit) 입력: ");
@@ -75,10 +79,15 @@ public class Calculator2 {
         //     System.out.println(rec);
         // }
         
-        Iterator<String> iterator = history.iterator();
+        // Iterator<String> iterator = history.iterator();
         System.out.println("\n=== 계산 기록 ===");
-        while (iterator.hasNext()) {
-            System.out.println(iterator.next());
+        // while (iterator.hasNext()) {
+        //     System.out.println(iterator.next());
+        // }
+
+        // Map의 entrySet()을 이용하여 기록 출력
+        for (Map.Entry<Integer, String> entry : historyMap.entrySet()) {
+            System.out.println(entry.getKey() + ": " + entry.getValue());
         }
         
         scanner.close();
