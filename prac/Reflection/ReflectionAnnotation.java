@@ -18,7 +18,7 @@ class AnnotatedService {
     @MyAnnotation(value = "getUser")
     public String getUser() {
         return "user";
-    }
+    }   
 }
 
 /**
