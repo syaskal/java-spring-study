@@ -1,6 +1,6 @@
 # Java · Spring Boot 학습 저장소
 
-SKALA 과정에서 Java와 Spring Boot를 배우며 쓴 코드를 모은 저장소입니다.
+교육 과정에서 Java와 Spring Boot를 배우며 쓴 코드를 모은 저장소입니다.
 
 | 폴더 | 내용 |
 |---|---|
